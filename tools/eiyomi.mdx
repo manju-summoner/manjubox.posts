@@ -1,0 +1,50 @@
+---
+title: eiyomi
+date: 2026-11-30
+tags: [小道具]
+description: 英単語の綴りからカタカナの読みを返すライブラリ（Python・C#・JavaScript）とブラウザーで試せるデモ
+---
+## 概要
+英単語をカタカナの読みに変換するライブラリです。
+
+## デモ
+ブラウザ上で動作するため、入力した文章は外部に送信されません。
+
+<EiyomiDemo/>
+
+## ライブラリ
+- [manju-summoner / eiyomi](https://github.com/manju-summoner/eiyomi)
+
+|バージョン|場所|動作環境|
+|:--|:--|:--|
+|Python|`src/eiyomi`|Python 3.10 以降|
+|C#|`csharp/Eiyomi`|.NET 11（依存ライブラリなし）|
+|JavaScript|`js`|Node.js 18 以降・ブラウザー（ES Module、依存ライブラリなし）|
+
+```python
+import eiyomi
+
+eiyomi.to_katakana("station")   # 'ステーション'
+eiyomi.read_word("OpenAI's")    # 'オープンエーアイズ'
+```
+
+```csharp
+using Eiyomi;
+
+EiyomiReader.ToKatakana("station");  // "ステーション"
+EiyomiReader.ReadWord("OpenAI's");   // "オープンエーアイズ"
+```
+
+```js
+import { loadEiyomi } from "./js/src/eiyomi.js";
+
+const eiyomi = await loadEiyomi();
+eiyomi.toKatakana("station");  // "ステーション"
+eiyomi.readWord("OpenAI's");   // "オープンエーアイズ"
+```
+
+## ライセンス
+- Apache License 2.0
+- モデルは [kanalizer-dataset](https://huggingface.co/datasets/VOICEVOX/kanalizer-dataset)（MIT License）をデータセットに修正を加え学習しました。
+
+詳細は、リポジトリの LICENSE・NOTICE をご覧ください。
